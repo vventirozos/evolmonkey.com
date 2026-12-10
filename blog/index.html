@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rambles — Evolmonkey</title>
+  <meta name="description" content="Notes on PostgreSQL from Evolmonkey.">
+  <meta name="theme-color" content="#0d0e0f">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Evolmonkey home">
+      <img src="/assets/mark.png" alt="" width="28" height="32">
+      EVOLMONKEY
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/blog/">Rambles</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li class="keep"><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Rambles</h1>
+    <p>Notes on PostgreSQL and the things around it.</p>
+  </div>
+
+  <div class="blog-list">
+    <ul class="posts">
+      <!-- Newest first. Copy one <li> per post. -->
+      <li>
+        <a href="/blog/hello-world/">
+          <time datetime="2026-12-10">10 Dec 2026</time>
+          <span class="title">Hello, world</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Evolmonkey</span>
+    <a href="https://github.com/vventirozos">GitHub</a>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

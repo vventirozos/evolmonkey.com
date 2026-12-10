@@ -3,79 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>evolmonkey — evolving</title>
-  <meta name="description" content="evolmonkey — something new is evolving. Under construction.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐒</text></svg>">
-  <style>
-    :root {
-      --bg: #0f1110;
-      --fg: #ecebe4;
-      --muted: #8a8c85;
-      --accent: #c8f560;
-    }
-    * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      padding: clamp(24px, 6vw, 72px);
-    }
-    main { align-self: center; max-width: 52rem; }
-    .stages {
-      display: flex;
-      gap: clamp(8px, 2vw, 20px);
-      font-size: clamp(28px, 6vw, 56px);
-      margin-bottom: 2rem;
-    }
-    .stages span { opacity: .18; animation: evolve 6s infinite; }
-    .stages span:nth-child(1) { animation-delay: 0s; }
-    .stages span:nth-child(2) { animation-delay: 1s; }
-    .stages span:nth-child(3) { animation-delay: 2s; }
-    .stages span:nth-child(4) { animation-delay: 3s; }
-    @keyframes evolve {
-      0%, 100% { opacity: .18; transform: translateY(0); }
-      12% { opacity: 1; transform: translateY(-6px); }
-      30% { opacity: .18; transform: translateY(0); }
-    }
-    h1 {
-      font-family: ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
-      font-weight: 800;
-      font-size: clamp(44px, 11vw, 128px);
-      letter-spacing: -0.04em;
-      line-height: .9;
-    }
-    h1 em { font-style: normal; color: var(--accent); }
-    p {
-      margin-top: 1.5rem;
-      color: var(--muted);
-      font-size: clamp(14px, 1.6vw, 17px);
-      line-height: 1.6;
-    }
-    p::before { content: "> "; color: var(--accent); }
-    .cursor {
-      display: inline-block;
-      width: .6em; height: 1.1em;
-      background: var(--accent);
-      vertical-align: text-bottom;
-      animation: blink 1s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-    footer { color: var(--muted); font-size: 12px; }
-    @media (prefers-reduced-motion: reduce) {
-      .stages span, .cursor { animation: none; opacity: 1; }
-    }
-  </style>
+  <title>Evolmonkey — PostgreSQL consulting &amp; remote DBA</title>
+  <meta name="description" content="PostgreSQL consulting, remote DBA, health checks, performance tuning and migrations. 25 years of Postgres experience across 100+ production environments.">
+  <meta name="theme-color" content="#0d0e0f">
+  <meta property="og:title" content="Evolmonkey — PostgreSQL consulting &amp; remote DBA">
+  <meta property="og:description" content="Consulting, remote DBA, health checks, tuning and migrations for PostgreSQL.">
+  <meta property="og:image" content="https://www.evolmonkey.com/assets/icon-512.png">
+  <meta property="og:url" content="https://www.evolmonkey.com/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
-    <div class="stages" aria-hidden="true"><span>🦠</span><span>🐟</span><span>🦎</span><span>🐒</span></div>
-    <h1>evol<em>monkey</em></h1>
-    <p>Something is evolving here. Check back soon. <span class="cursor"></span></p>
-  </main>
-  <footer>© <span id="y">2026</span> evolmonkey</footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Evolmonkey home">
+      <img src="/assets/mark.png" alt="" width="28" height="32">
+      EVOLMONKEY
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#rambles">Rambles</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li class="keep"><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">$ psql --since 2001</p>
+      <h1>PostgreSQL, <span>looked after by someone who's seen it all.</span></h1>
+      <p class="lede">Consulting, remote DBA, health checks and migrations for teams that run Postgres in production and want it fast, safe and boring.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="#services">Services</a>
+      </div>
+    </div>
+    <picture>
+      <source srcset="/assets/mark.webp" type="image/webp">
+      <img class="hero-mark" src="/assets/mark.png" alt="Evolmonkey gorilla logo" width="555" height="640">
+    </picture>
+  </div>
+
+
+  <section id="services">
+    <div class="section-head"><span class="num">01</span><h2>Services</h2></div>
+    <div class="services">
+      <article class="service">
+        <h3>Consulting</h3>
+        <p>Architecture reviews, schema and query design, high availability, backup and recovery strategy: a second pair of experienced eyes on the decisions that are hard to undo.</p>
+      </article>
+      <article class="service">
+        <h3>Remote DBA</h3>
+        <p>Ongoing care for your databases: monitoring, upgrades, replication, backups, and someone who knows your setup when something goes wrong.</p>
+      </article>
+      <article class="service">
+        <h3>Health check &amp; tuning</h3>
+        <p>A thorough review of configuration, queries, indexes, vacuum and hardware, with a clear, prioritised report of what to fix and why.</p>
+      </article>
+      <article class="service">
+        <h3>Migration projects</h3>
+        <p>Major version upgrades, moves to and from the cloud, and migrations from other databases to PostgreSQL, planned to keep downtime to a minimum.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head"><span class="num">02</span><h2>About</h2></div>
+    <div class="about">
+      <div class="who">
+        <strong>Vasilis Ventirozos</strong>
+        Founder, PostgreSQL DBA
+      </div>
+      <div class="bio">
+        <p>My name is Vasilis Ventirozos, and I have been working with PostgreSQL since 2001.</p>
+        <p>Over 25 years, I have worked as a remote DBA for PostgreSQL professional services companies such as OmniTI and Credativ, looking after more than 100 production environments for their clients.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rambles">
+    <div class="section-head"><span class="num">03</span><h2>Rambles</h2></div>
+    <ul class="posts">
+      <li>
+        <a href="/blog/hello-world/">
+          <time datetime="2026-12-10">10 Dec 2026</time>
+          <span class="title">Hello, world</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+    <a class="more" href="/blog/">All posts →</a>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><span class="num">04</span><h2>Projects &amp; interests</h2></div>
+    <a class="gh-link" href="https://github.com/vventirozos">github.com/vventirozos <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section-head"><span class="num">05</span><h2>Contact</h2></div>
+    <div class="contact-box">
+      <div>
+        <h2>Let's talk about your database.</h2>
+        <p>Tell me a little about your setup and what you need. I'll get back to you within a working day.</p>
+      </div>
+      <div class="contact-lines">
+        <a href="mailto:v.ventirozos@evolmonkey.com"><small>Email</small>v.ventirozos@evolmonkey.com</a>
+        <a href="tel:+306986396905"><small>Phone</small>+30 698 639 6905</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Evolmonkey</span>
+    <a href="https://github.com/vventirozos">GitHub</a>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
