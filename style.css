@@ -172,16 +172,46 @@ h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; font-weight: 60
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-mark { grid-row: 1; width: 160px; justify-self: start; }
+  .hero picture { grid-row: 1; }
+  .hero-mark { width: 160px; justify-self: start; }
   .about, .contact-box { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
-  nav ul li:not(.keep) { display: none; }
+  body { font-size: 16px; }
+  /* header: brand on top, all nav links in one row underneath */
+  .site-header .wrap { flex-direction: column; align-items: stretch; height: auto; padding-top: 12px; }
+  .brand { letter-spacing: .26em; font-size: 13px; }
+  .brand img { width: 24px; }
+  nav { margin: 6px -4px 0; }
+  nav ul { justify-content: space-between; gap: 0; }
+  nav a { display: block; padding: 10px 4px; font-size: 14px; }
+  section { scroll-margin-top: 100px; }
+
+  .hero { padding: 40px 0 8px; gap: 20px; }
+  .hero-mark { width: 120px; }
+  .hero h1 { font-size: clamp(32px, 9vw, 40px); }
+  .hero .lede { margin: 18px 0 28px; }
+  .actions .btn { flex: 1; justify-content: center; }
+
+  section { padding-top: 64px; }
+  .section-head { margin-bottom: 24px; }
   .services { grid-template-columns: 1fr; }
+  .service { padding: 22px 20px; }
+  .about .bio p { font-size: 17px; }
+
   .posts a { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .posts time { grid-column: 1; }
   .posts .title { grid-column: 1; }
   .posts .arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+
+  .gh-link { font-size: 17px; }
+  .contact-box { padding: 24px 20px; gap: 24px; }
+  .contact-box h2 { font-size: 24px; }
+  .contact-lines a { overflow-wrap: anywhere; }
+
+  .page-head { padding: 40px 0 28px; }
+  .post { padding: 40px 0 64px; }
+  .post .body { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
