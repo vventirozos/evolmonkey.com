@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>evolmonkey — evolving</title>
+  <meta name="description" content="evolmonkey — something new is evolving. Under construction.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐒</text></svg>">
+  <style>
+    :root {
+      --bg: #0f1110;
+      --fg: #ecebe4;
+      --muted: #8a8c85;
+      --accent: #c8f560;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: clamp(24px, 6vw, 72px);
+    }
+    main { align-self: center; max-width: 52rem; }
+    .stages {
+      display: flex;
+      gap: clamp(8px, 2vw, 20px);
+      font-size: clamp(28px, 6vw, 56px);
+      margin-bottom: 2rem;
+    }
+    .stages span { opacity: .18; animation: evolve 6s infinite; }
+    .stages span:nth-child(1) { animation-delay: 0s; }
+    .stages span:nth-child(2) { animation-delay: 1s; }
+    .stages span:nth-child(3) { animation-delay: 2s; }
+    .stages span:nth-child(4) { animation-delay: 3s; }
+    @keyframes evolve {
+      0%, 100% { opacity: .18; transform: translateY(0); }
+      12% { opacity: 1; transform: translateY(-6px); }
+      30% { opacity: .18; transform: translateY(0); }
+    }
+    h1 {
+      font-family: ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      font-size: clamp(44px, 11vw, 128px);
+      letter-spacing: -0.04em;
+      line-height: .9;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    p {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: clamp(14px, 1.6vw, 17px);
+      line-height: 1.6;
+    }
+    p::before { content: "> "; color: var(--accent); }
+    .cursor {
+      display: inline-block;
+      width: .6em; height: 1.1em;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    footer { color: var(--muted); font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      .stages span, .cursor { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="stages" aria-hidden="true"><span>🦠</span><span>🐟</span><span>🦎</span><span>🐒</span></div>
+    <h1>evol<em>monkey</em></h1>
+    <p>Something is evolving here. Check back soon. <span class="cursor"></span></p>
+  </main>
+  <footer>© <span id="y">2026</span> evolmonkey</footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
