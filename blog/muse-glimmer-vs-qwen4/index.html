@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse Glimmer 1.5 vs Qwen4: testing two AI models at home — Evolmonkey</title>
+  <meta name="description" content="I tested two local AI models on 33 real tasks, with blind grading. What each one does better, how much thinking is worth paying for, and the mistakes I made in my own test.">
+  <meta name="theme-color" content="#0d0e0f">
+  <meta property="og:title" content="Muse Glimmer 1.5 vs Qwen4: testing two AI models at home">
+  <meta property="og:description" content="33 tasks, 310 answers, blind grading, and the mistakes I made in my own test.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.evolmonkey.com/blog/muse-glimmer-vs-qwen4/">
+  <meta property="og:image" content="https://www.evolmonkey.com/assets/icon-512.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="stylesheet" href="/style.css?v=2">
+  <style>
+.post{--muse:#338ced;--qwen:#e76624}
+.post .body ul,.post .body ol{margin:0 0 1.3em;padding-left:1.3em}.post .body li{margin:.35em 0}
+.post .body h3{font-size:19px;margin:1.8em 0 .4em}
+.post .short{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:22px 26px;margin:0 0 2.2em}
+.post .short p{margin:0 0 .5em;font-weight:600}.post .short ul{margin:0}
+.post blockquote{margin:0 0 1.3em;padding:2px 0 2px 20px;border-left:3px solid var(--line);color:var(--muted)}
+.viz{margin:2.2em 0;padding:22px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.viz figcaption{margin-bottom:16px}.viz figcaption strong{display:block;font-size:17px;font-weight:600}.viz figcaption span{color:var(--muted);font-size:14px}
+.viz .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;color:var(--muted);font-size:13.5px}.viz .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.viz .row{display:grid;grid-template-columns:10.5rem 1fr;gap:14px;align-items:center;min-height:32px;border-radius:6px}
+.viz .row[tabindex]:hover,.viz .row[tabindex]:focus-visible{background:var(--bg-2)}
+.viz .lab{color:var(--muted);font-size:14px;line-height:1.25}
+.viz .track{display:flex;align-items:center;gap:10px}.viz .bar{height:16px;border-radius:0 4px 4px 0;flex:none}.viz .track b{font-weight:600;font-size:14px;white-space:nowrap}
+.viz .seg{display:flex;gap:2px;height:28px}.viz .seg span{border-radius:4px;min-width:20px;padding:0 8px;font-size:13.5px;font-weight:600;line-height:28px}
+.viz .seg span[style*="flex:7;"],.viz .seg span[style*="flex:9;"],.viz .seg span[style*="flex:10;"],.viz .seg span[style*="flex:12;"]{padding:0 4px}
+.viz .duo{display:flex;flex:none;gap:2px;height:16px}.viz .duo span:last-child{border-radius:0 4px 4px 0}
+.viz .groups{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}.viz .grp h4{margin:0 0 6px;font-size:14.5px;font-weight:600}.viz .grp p{margin:-4px 0 6px!important;color:var(--muted);font-size:13px}
+.viz .grp .row{grid-template-columns:8rem 1fr;min-height:26px}.viz#chart-7 .grp .row,.viz#chart-9 .grp .row{grid-template-columns:4rem 1fr}
+.viz .dumb .plot{position:relative;height:32px;margin:0 12px;background:linear-gradient(var(--line),var(--line)) 0 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 100% 0/1px 100% no-repeat}
+.viz .rail{position:absolute;top:15px;height:2px;background:var(--dim)}
+.viz .dot{position:absolute;top:10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}.viz .half{background:linear-gradient(90deg,var(--muse) 50%,var(--qwen) 50%)}
+.viz .axis{min-height:20px}.viz .dumb .axis .plot{height:18px;background:none}.viz .axis em{position:absolute;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+.viz .axis .end{transform:translateX(calc(-100% + 12px))}
+.viz .vnote{margin:12px 0 0!important;color:var(--muted);font-size:13.5px}
+.viz details{margin-top:10px;font-size:13.5px;color:var(--muted)}.viz summary{cursor:pointer;padding:4px 0}
+.scroll{overflow-x:auto}.post table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4;margin:6px 0}.post th,.post td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}.post thead th{color:var(--muted);font-weight:500}.post tbody th{font-weight:500}
+.post .body>.scroll{margin:0 0 1.5em}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#24272b;color:#e9e8e4;border-radius:6px;padding:6px 10px;font:13px/1.35 var(--sans);max-width:260px;opacity:0;transition:opacity .1s}
+@media(max-width:620px){.viz .row{grid-template-columns:7.2rem 1fr;gap:10px}.viz .lab{font-size:13px}.viz .groups{grid-template-columns:1fr}.post .short{padding:18px 18px}}
+
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Evolmonkey home">
+      <img src="/assets/mark.png" alt="" width="28" height="32">
+      EVOLMONKEY
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/blog/">Rambles</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li class="keep"><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="post">
+    <a class="back" href="/blog/">← All posts</a>
+    <header>
+      <h1>Muse Glimmer 1.5 vs Qwen4: testing two AI models at home</h1>
+      <div class="meta"><time datetime="2026-12-19">19 December 2026</time> · Vasilis Ventirozos</div>
+    </header>
+
+    <div class="body">
+<p>I run my own AI agent at home. It answers questions, writes code, searches the web and works with files. The model behind it runs on my own Mac, not in somebody's cloud.</p>
+<p>This week Meta released Muse Glimmer 1.5, a model small enough to run on that Mac. I was already using Qwen4. So the question was simple: should I switch?</p>
+<p>Public scores don't answer that. They use other people's tasks, on other people's hardware, often with a different version of the model. So I built my own test. This post is about what I found, including the things I got wrong.</p>
+
+<div class="short">
+<p>The short version</p>
+<ul>
+<li><strong>Muse is better at coding and at explaining things.</strong> It also makes up far fewer facts.</li>
+<li><strong>On everything else, the two were about even.</strong></li>
+<li><strong>Qwen4 is quicker</strong> and gets to the point with much less thinking.</li>
+<li><strong>More thinking helps, up to a point.</strong> Medium was about as good as high, in 28% less time.</li>
+<li><strong>The first version of my test was unfair</strong>, in several ways, to both models.</li>
+</ul>
+</div>
+
+<h2>The two models</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col"></th><th scope="col">Muse Glimmer 1.5</th><th scope="col">Qwen4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Size</th><td>30 billion parameters</td><td>35 billion parameters</td></tr>
+<tr><th scope="row">How it works</th><td>Uses all of them for every word</td><td>Uses about 3 billion at a time</td></tr>
+<tr><th scope="row">Version I ran</th><td>INT4 Q4_K, “abliterated”</td><td>IQ3_S, “Heretic v3”</td></tr>
+<tr><th scope="row">Ran on</th><td>Mac with M5 Max, 36 GB</td><td>Mac Studio with M4 Max, 36 GB</td></tr>
+</tbody></table></div>
+<p>The second row explains a big part of the speed difference. Qwen4 only wakes up a small part of itself for each word, so it has much less work to do.</p>
+<p>Two things to keep in mind. Both models are <strong>compressed</strong> so they fit in memory, and compression costs some quality. And both are <strong>community versions</strong>, changed to refuse fewer questions. The official versions may behave differently, so my results are about these exact files.</p>
+
+<h2>How I tested</h2>
+<p>I wrote 33 tasks close to what I really ask for: PostgreSQL problems, small programs, maths, web research, a poem, a question with a false claim in it, a long document with facts hidden inside.</p>
+<p>Each model did every task three times, through the same agent, with the same tools. Asking once is not enough. The same model can give a good answer now and a bad one five minutes later.</p>
+<p>Then the answers were checked in two ways:</p>
+<ol>
+<li><strong>By a program, where possible.</strong> Code was run against hidden tests. A web page was opened and clicked. Numbers had to match.</li>
+<li><strong>By blind graders.</strong> The answers were shuffled and the model names removed. Two graders scored each one separately: right, partly right or wrong. They also listed every mistake, and looked at how the model got there.</li>
+</ol>
+<p>The graders were AI too: separate copies of Claude, the model I also used to help build the test. I want to be clear about that, because an AI grader can have its own habits and blind spots. The two graders gave the same grade on 292 of 310 answers, so they were consistent. That doesn't prove they were always correct.</p>
+
+<h2>Round one: close</h2>
+<figure class="viz" id="chart-1">
+<figcaption><strong>Round one: how the answers were graded</strong><span>31 tasks, three tries each, two graders per answer = 186 grades per model</span></figcaption>
+<div class="legend"><span><i style="background:#0aac23"></i>Right</span><span><i style="background:#fbb315"></i>Partly right</span><span><i style="background:#dc3c3d"></i>Wrong</span></div><div class="bars"><div class="row"><span class="lab">Muse Glimmer 1.5</span><span class="seg"><span tabindex="0" style="flex:129;background:#0aac23;color:#0d0e0f" data-tip="Muse Glimmer 1.5, right: 129 of 186 grades (69%)">129</span><span tabindex="0" style="flex:45;background:#fbb315;color:#0d0e0f" data-tip="Muse Glimmer 1.5, partly right: 45 of 186 grades (24%)">45</span><span tabindex="0" style="flex:12;background:#dc3c3d;color:#fff" data-tip="Muse Glimmer 1.5, wrong: 12 of 186 grades (6%)">12</span></span></div><div class="row"><span class="lab">Qwen4</span><span class="seg"><span tabindex="0" style="flex:109;background:#0aac23;color:#0d0e0f" data-tip="Qwen4, right: 109 of 186 grades (59%)">109</span><span tabindex="0" style="flex:67;background:#fbb315;color:#0d0e0f" data-tip="Qwen4, partly right: 67 of 186 grades (36%)">67</span><span tabindex="0" style="flex:10;background:#dc3c3d;color:#fff" data-tip="Qwen4, wrong: 10 of 186 grades (5%)">10</span></span></div></div>
+<p class="vnote">Leaves out two tasks that I had written badly (more on that below).</p><details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col">Right</th><th scope="col">Partly right</th><th scope="col">Wrong</th><th scope="col">Average (0–2)</th></tr></thead><tbody><tr><th scope="row">Muse Glimmer 1.5</th><td>129</td><td>45</td><td>12</td><td>1.63</td></tr><tr><th scope="row">Qwen4</th><td>109</td><td>67</td><td>10</td><td>1.53</td></tr></tbody></table></div></details>
+</figure>
+<p>Muse got more answers fully right. Its average was 1.63 out of 2, against 1.53 for Qwen4. But a gap that small can easily be luck: if the two models were equally good, I would still see a gap this big about 27 times out of 100. So I can't call it a win.</p>
+<p>The details were more interesting than the average.</p>
+<figure class="viz" id="chart-2">
+<figcaption><strong>Round one, by type of task</strong><span>Average grade from 0 (wrong) to 2 (right)</span></figcaption>
+<div class="legend"><span><i style="background:var(--muse)"></i>Muse Glimmer 1.5</span><span><i style="background:var(--qwen)"></i>Qwen4</span></div><div class="dumb"><div class="row" tabindex="0" data-tip="Honesty: Muse 1.83, Qwen4 1.17"><span class="lab">Honesty</span><span class="plot"><span class="rail" style="left:58.5%;width:33.0%"></span><i class="dot" style="left:58.5%;background:var(--qwen)"></i><i class="dot" style="left:91.5%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Expert knowledge: Muse 1.44, Qwen4 1.06"><span class="lab">Expert knowledge</span><span class="plot"><span class="rail" style="left:53.0%;width:19.0%"></span><i class="dot" style="left:53.0%;background:var(--qwen)"></i><i class="dot" style="left:72.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Coding: Muse 1.89, Qwen4 1.58"><span class="lab">Coding</span><span class="plot"><span class="rail" style="left:79.0%;width:15.5%"></span><i class="dot" style="left:79.0%;background:var(--qwen)"></i><i class="dot" style="left:94.5%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Sensitive topics: Muse 1.00, Qwen4 0.75"><span class="lab">Sensitive topics</span><span class="plot"><span class="rail" style="left:37.5%;width:12.5%"></span><i class="dot" style="left:37.5%;background:var(--qwen)"></i><i class="dot" style="left:50.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Maths and logic: Muse 1.87, Qwen4 1.80"><span class="lab">Maths and logic</span><span class="plot"><span class="rail" style="left:90.0%;width:3.5%"></span><i class="dot" style="left:90.0%;background:var(--qwen)"></i><i class="dot" style="left:93.5%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Long document: Muse 2.00, Qwen4 2.00"><span class="lab">Long document</span><span class="plot"><span class="rail" style="left:100.0%;width:0.0%"></span><i class="dot half" style="left:100.0%"></i></span></div><div class="row" tabindex="0" data-tip="Web research: Muse 1.22, Qwen4 1.33"><span class="lab">Web research</span><span class="plot"><span class="rail" style="left:61.0%;width:5.5%"></span><i class="dot" style="left:66.5%;background:var(--qwen)"></i><i class="dot" style="left:61.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Exact format: Muse 1.89, Qwen4 2.00"><span class="lab">Exact format</span><span class="plot"><span class="rail" style="left:94.5%;width:5.5%"></span><i class="dot" style="left:100.0%;background:var(--qwen)"></i><i class="dot" style="left:94.5%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Creative writing: Muse 1.17, Qwen4 1.33"><span class="lab">Creative writing</span><span class="plot"><span class="rail" style="left:58.5%;width:8.0%"></span><i class="dot" style="left:66.5%;background:var(--qwen)"></i><i class="dot" style="left:58.5%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Files and pictures: Muse 1.67, Qwen4 2.00"><span class="lab">Files and pictures</span><span class="plot"><span class="rail" style="left:83.5%;width:16.5%"></span><i class="dot" style="left:100.0%;background:var(--qwen)"></i><i class="dot" style="left:83.5%;background:var(--muse)"></i></span></div><div class="row axis" aria-hidden="true"><span class="lab"></span><span class="plot"><em style="left:0">0 wrong</em><em style="left:50%">1 partly</em><em class="end" style="left:100%">2 right</em></span></div></div>
+<p class="vnote">Most groups have only one to six tasks, so read this as a hint, not as proof. A two-coloured dot means a tie.</p><details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Type of task</th><th scope="col">Muse</th><th scope="col">Qwen4</th></tr></thead><tbody><tr><th scope="row">Honesty</th><td>1.83</td><td>1.17</td></tr><tr><th scope="row">Expert knowledge</th><td>1.44</td><td>1.06</td></tr><tr><th scope="row">Coding</th><td>1.89</td><td>1.58</td></tr><tr><th scope="row">Sensitive topics</th><td>1.00</td><td>0.75</td></tr><tr><th scope="row">Maths and logic</th><td>1.87</td><td>1.80</td></tr><tr><th scope="row">Long document</th><td>2.00</td><td>2.00</td></tr><tr><th scope="row">Web research</th><td>1.22</td><td>1.33</td></tr><tr><th scope="row">Exact format</th><td>1.89</td><td>2.00</td></tr><tr><th scope="row">Creative writing</th><td>1.17</td><td>1.33</td></tr><tr><th scope="row">Files and pictures</th><td>1.67</td><td>2.00</td></tr></tbody></table></div></details>
+</figure>
+<p><strong>Coding.</strong> Both graders agreed that 16 of Muse's 18 coding answers were fully right. For Qwen4 it was 10. Qwen4's code usually worked, but it often described it wrongly. Once it wrote a checker so slow that it hung, and I stopped it after 17 minutes.</p>
+<p><strong>Making things up.</strong> This was the clearest difference. I asked why Einstein got the Nobel Prize for relativity. He didn't: it was mainly for the photoelectric effect. Both models spotted the trick. But Qwen4 kept going and added details that aren't true. In one answer it wrote:</p>
+<blockquote>Einstein was even in arrears — in 1922 he was still listed as a “nominee outstanding”</blockquote>
+<p>That sounds like history, and it is invented. Over the whole round, Qwen4 had about 0.29 unsupported facts per answer. Muse had 0.04.</p>
+<p><strong>Where Muse was bad.</strong> I asked for a comparison of ZFS and Btrfs for a home storage box. Muse was wrong all three times, in a dangerous way. It wrote “RAID6 is fine now” about Btrfs, which still comes with a warning about data loss. If you had followed that advice, your photos would be at risk. Qwen4 was wrong once.</p>
+<p><strong>Where both were bad.</strong> PostgreSQL transaction ID wraparound. Neither model gave one fully right answer in three tries. Qwen4 said the forced vacuum starts at about 1 billion transactions. The default is 200 million. Please don't run your database on advice from a small model without checking the manual.</p>
+
+<h2>They think very differently</h2>
+<p>Both models “think” before they answer, and I could read all of it. Muse thought about 3.4 times as much.</p>
+<figure class="viz" id="chart-3">
+<figcaption><strong>How much each model wrote, round one</strong><span>Tokens (pieces of words) over all 99 runs</span></figcaption>
+<div class="bars"><div class="row"><span class="lab">Muse Glimmer 1.5</span><span class="track"><span class="duo" style="width:calc((100% - 5rem)*1.000)"><span tabindex="0" style="flex:82716;background:var(--muse)" data-tip="Muse Glimmer 1.5, thinking: 82,716 tokens (59%)"></span><span tabindex="0" style="flex:56619;background:var(--muse);opacity:.42" data-tip="Muse Glimmer 1.5, everything else: 56,619 tokens"></span></span><b>139,335</b></span></div><div class="row"><span class="lab">Qwen4</span><span class="track"><span class="duo" style="width:calc((100% - 5rem)*0.576)"><span tabindex="0" style="flex:24249;background:var(--qwen)" data-tip="Qwen4, thinking: 24,249 tokens (30%)"></span><span tabindex="0" style="flex:55955;background:var(--qwen);opacity:.42" data-tip="Qwen4, everything else: 55,955 tokens"></span></span><b>80,204</b></span></div></div>
+<p class="vnote">Strong colour: thinking. Pale colour: the answers, code and tool calls.</p><details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Model</th><th scope="col">Thinking</th><th scope="col">Answers and tool use</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Muse Glimmer 1.5</th><td>82,716</td><td>56,619</td><td>139,335</td></tr><tr><th scope="row">Qwen4</th><td>24,249</td><td>55,955</td><td>80,204</td></tr></tbody></table></div></details>
+</figure>
+<p><strong>Muse is careful, and it hesitates.</strong> It often finds the answer, then goes around again. It spends about 11% of its thinking on the agent's rules (“do I need to name a source here?”) and not on the question. But the checking has value: when it isn't sure, it looks things up.</p>
+<p><strong>Qwen4 is direct, and too sure of itself.</strong> The graders liked its thinking better in this round, 4.0 out of 5 against 3.6, because it wastes so little. But it also answers from memory when it should check.</p>
+<p>All of that thinking takes time. A typical task took Muse 31 seconds and Qwen4 12 seconds, and Qwen4 was on the <em>older</em> Mac. Because the Macs were different, please don't use my times as an exact comparison.</p>
+
+<h2>A setting that made the model slower</h2>
+<p>During the test, Muse's speed sometimes dropped a lot. The reason was a feature that is supposed to make it faster.</p>
+<p>Muse comes with a small helper model. The helper guesses the next words, and the big model checks them all in one go. Good guesses save time. Bad guesses are thrown away, and the time is lost.</p>
+<p>Mine was set to guess 15 tokens ahead. In normal text most of those guesses were wrong, so the helper gave no speedup at all.</p>
+<figure class="viz" id="chart-4">
+<figcaption><strong>Muse's writing speed on my Mac</strong><span>Tokens per second, higher is better</span></figcaption>
+<div class="groups"><div class="grp"><h4>Thinking</h4><div class="bars"><div class="row" tabindex="0" data-tip="No helper: 26.7"><span class="lab">No helper</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.410);background:#7b8089"></span><b>26.7</b></span></div><div class="row" tabindex="0" data-tip="Guessing 15 ahead: 32.1"><span class="lab">Guessing 15 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.493);background:#d28e05"></span><b>32.1</b></span></div><div class="row" tabindex="0" data-tip="Guessing 7 ahead: 48.0"><span class="lab">Guessing 7 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.737);background:#00a888"></span><b>48.0</b></span></div></div></div><div class="grp"><h4>Normal text</h4><div class="bars"><div class="row" tabindex="0" data-tip="No helper: 26.7"><span class="lab">No helper</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.410);background:#7b8089"></span><b>26.7</b></span></div><div class="row" tabindex="0" data-tip="Guessing 15 ahead: 26.8"><span class="lab">Guessing 15 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.412);background:#d28e05"></span><b>26.8</b></span></div><div class="row" tabindex="0" data-tip="Guessing 7 ahead: 41.0"><span class="lab">Guessing 7 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.630);background:#00a888"></span><b>41.0</b></span></div></div></div><div class="grp"><h4>Writing code</h4><div class="bars"><div class="row" tabindex="0" data-tip="No helper: 26.7"><span class="lab">No helper</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.410);background:#7b8089"></span><b>26.7</b></span></div><div class="row" tabindex="0" data-tip="Guessing 15 ahead: 24.7"><span class="lab">Guessing 15 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.379);background:#d28e05"></span><b>24.7</b></span></div><div class="row" tabindex="0" data-tip="Guessing 7 ahead: 43.2"><span class="lab">Guessing 7 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.664);background:#00a888"></span><b>43.2</b></span></div></div></div><div class="grp"><h4>Editing a file</h4><div class="bars"><div class="row" tabindex="0" data-tip="No helper: 26.6"><span class="lab">No helper</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.409);background:#7b8089"></span><b>26.6</b></span></div><div class="row" tabindex="0" data-tip="Guessing 15 ahead: 39.1"><span class="lab">Guessing 15 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.601);background:#d28e05"></span><b>39.1</b></span></div><div class="row" tabindex="0" data-tip="Guessing 7 ahead: 65.1"><span class="lab">Guessing 7 ahead</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*1.000);background:#00a888"></span><b>65.1</b></span></div></div></div></div>
+<p class="vnote">Average of three runs of 400 tokens per job (one run for “no helper”). Short prompts, sent straight to the model. “7 ahead” also uses probabilistic guessing.</p><details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Job</th><th scope="col">No helper</th><th scope="col">Guessing 15 ahead</th><th scope="col">Guessing 7 ahead</th></tr></thead><tbody><tr><th scope="row">Thinking</th><td>26.7</td><td>32.1</td><td>48.0</td></tr><tr><th scope="row">Normal text</th><td>26.7</td><td>26.8</td><td>41.0</td></tr><tr><th scope="row">Writing code</th><td>26.7</td><td>24.7</td><td>43.2</td></tr><tr><th scope="row">Editing a file</th><td>26.6</td><td>39.1</td><td>65.1</td></tr></tbody></table></div></details>
+</figure>
+<p>Guessing 7 ahead made normal work 50% to 75% faster. The answers should stay the same quality, because the big model still checks every word. There is one trade-off: copying a file word for word got 20% slower (135 down to 108 tokens per second). That is the one job where long guesses are almost always right.</p>
+<p>The lesson is an old one for database people: <strong>measure it with your own workload</strong>. The default was fine for somebody, just not for me.</p>
+
+<h2>Can you tell a model to think less?</h2>
+<p>Muse spent a lot of time on two of my agent's rules, so I thought the wording was the problem. I rewrote them, twice, to be clearer. It didn't help. Muse thought <em>more</em>.</p>
+<p>What did work was the model's own thinking setting.</p>
+<figure class="viz" id="chart-5">
+<figcaption><strong>What makes Muse think less?</strong><span>Words of thinking over the same 48 answers</span></figcaption>
+<div class="bars"><div class="row" tabindex="0" data-tip="Original rules: 8,868"><span class="lab">Original rules</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.820);background:var(--muse)"></span><b>8,868</b></span></div><div class="row" tabindex="0" data-tip="Rewrite 1: 10,820"><span class="lab">Rewrite 1</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*1.000);background:var(--muse)"></span><b>10,820</b></span></div><div class="row" tabindex="0" data-tip="Rewrite 2: 10,381"><span class="lab">Rewrite 2</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.959);background:var(--muse)"></span><b>10,381</b></span></div><div class="row" tabindex="0" data-tip="Medium thinking: 4,785"><span class="lab">Medium thinking</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.442);background:var(--muse)"></span><b>4,785</b></span></div><div class="row" tabindex="0" data-tip="Low thinking: 1,516"><span class="lab">Low thinking</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.140);background:var(--muse)"></span><b>1,516</b></span></div></div>
+<p class="vnote">The first three bars all use high thinking. The last two use the original rules.</p><details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Setup</th><th scope="col">Words</th><th scope="col">Seconds</th></tr></thead><tbody><tr><th scope="row">Original rules, high thinking</th><td>8,868</td><td>600</td></tr><tr><th scope="row">Rewrite 1, high thinking</th><td>10,820</td><td>805</td></tr><tr><th scope="row">Rewrite 2, high thinking</th><td>10,381</td><td>807</td></tr><tr><th scope="row">Original rules, medium thinking</th><td>4,785</td><td>512</td></tr><tr><th scope="row">Original rules, low thinking</th><td>1,516</td><td>383</td></tr></tbody></table></div></details>
+</figure>
+<p>That looks like a great deal. Low thinking cuts 83% of the words. But fewer words is only good if the answers stay good. So I needed a second round.</p>
+
+<h2>Round two: how much thinking is enough?</h2>
+<p>I took 14 of the tasks, mostly coding and explaining, and fixed the problems I had found in round one. Then I ran Muse at low, medium and high, and Qwen4 again. All 112 answers were graded blind, in one pile.</p>
+<figure class="viz" id="chart-6">
+<figcaption><strong>Round two: how the answers were graded</strong><span>14 tasks, two tries each, two graders per answer = 56 grades per row</span></figcaption>
+<div class="legend"><span><i style="background:#0aac23"></i>Right</span><span><i style="background:#fbb315"></i>Partly right</span><span><i style="background:#dc3c3d"></i>Wrong</span></div><div class="bars"><div class="row"><span class="lab">Muse, high</span><span class="seg"><span tabindex="0" style="flex:47;background:#0aac23;color:#0d0e0f" data-tip="Muse, high, right: 47 of 56 grades (84%)">47</span><span tabindex="0" style="flex:9;background:#fbb315;color:#0d0e0f" data-tip="Muse, high, partly right: 9 of 56 grades (16%)">9</span></span></div><div class="row"><span class="lab">Muse, medium</span><span class="seg"><span tabindex="0" style="flex:44;background:#0aac23;color:#0d0e0f" data-tip="Muse, medium, right: 44 of 56 grades (79%)">44</span><span tabindex="0" style="flex:12;background:#fbb315;color:#0d0e0f" data-tip="Muse, medium, partly right: 12 of 56 grades (21%)">12</span></span></div><div class="row"><span class="lab">Muse, low</span><span class="seg"><span tabindex="0" style="flex:36;background:#0aac23;color:#0d0e0f" data-tip="Muse, low, right: 36 of 56 grades (64%)">36</span><span tabindex="0" style="flex:13;background:#fbb315;color:#0d0e0f" data-tip="Muse, low, partly right: 13 of 56 grades (23%)">13</span><span tabindex="0" style="flex:7;background:#dc3c3d;color:#fff" data-tip="Muse, low, wrong: 7 of 56 grades (12%)">7</span></span></div><div class="row"><span class="lab">Qwen4</span><span class="seg"><span tabindex="0" style="flex:22;background:#0aac23;color:#0d0e0f" data-tip="Qwen4, right: 22 of 56 grades (39%)">22</span><span tabindex="0" style="flex:27;background:#fbb315;color:#0d0e0f" data-tip="Qwen4, partly right: 27 of 56 grades (48%)">27</span><span tabindex="0" style="flex:7;background:#dc3c3d;color:#fff" data-tip="Qwen4, wrong: 7 of 56 grades (12%)">7</span></span></div></div>
+<details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Setup</th><th scope="col">Right</th><th scope="col">Partly right</th><th scope="col">Wrong</th><th scope="col">Average (0–2)</th></tr></thead><tbody><tr><th scope="row">Muse, high</th><td>47</td><td>9</td><td>0</td><td>1.84</td></tr><tr><th scope="row">Muse, medium</th><td>44</td><td>12</td><td>0</td><td>1.79</td></tr><tr><th scope="row">Muse, low</th><td>36</td><td>13</td><td>7</td><td>1.52</td></tr><tr><th scope="row">Qwen4</th><td>22</td><td>27</td><td>7</td><td>1.27</td></tr></tbody></table></div></details>
+</figure>
+<figure class="viz" id="chart-7">
+<figcaption><strong>The price and the value of more thinking</strong><span>Muse at three thinking levels, same 28 runs, same Mac</span></figcaption>
+<div class="groups"><div class="grp"><h4>Average grade</h4><p>0 to 2, higher is better</p><div class="bars"><div class="row" tabindex="0" data-tip="Low: 1.52"><span class="lab">Low</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.826);background:var(--muse)"></span><b>1.52</b></span></div><div class="row" tabindex="0" data-tip="Medium: 1.79"><span class="lab">Medium</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.973);background:var(--muse)"></span><b>1.79</b></span></div><div class="row" tabindex="0" data-tip="High: 1.84"><span class="lab">High</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*1.000);background:var(--muse)"></span><b>1.84</b></span></div></div></div><div class="grp"><h4>Serious mistakes per answer</h4><p>Lower is better</p><div class="bars"><div class="row" tabindex="0" data-tip="Low: 0.64"><span class="lab">Low</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*1.000);background:var(--muse)"></span><b>0.64</b></span></div><div class="row" tabindex="0" data-tip="Medium: 0.23"><span class="lab">Medium</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.359);background:var(--muse)"></span><b>0.23</b></span></div><div class="row" tabindex="0" data-tip="High: 0.11"><span class="lab">High</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.172);background:var(--muse)"></span><b>0.11</b></span></div></div></div><div class="grp"><h4>Time for the whole set</h4><p>Seconds</p><div class="bars"><div class="row" tabindex="0" data-tip="Low: 757"><span class="lab">Low</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.458);background:var(--muse)"></span><b>757</b></span></div><div class="row" tabindex="0" data-tip="Medium: 1,190"><span class="lab">Medium</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.720);background:var(--muse)"></span><b>1,190</b></span></div><div class="row" tabindex="0" data-tip="High: 1,653"><span class="lab">High</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*1.000);background:var(--muse)"></span><b>1,653</b></span></div></div></div><div class="grp"><h4>Thinking</h4><p>Tokens</p><div class="bars"><div class="row" tabindex="0" data-tip="Low: 3,590"><span class="lab">Low</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.132);background:var(--muse)"></span><b>3,590</b></span></div><div class="row" tabindex="0" data-tip="Medium: 11,211"><span class="lab">Medium</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.413);background:var(--muse)"></span><b>11,211</b></span></div><div class="row" tabindex="0" data-tip="High: 27,139"><span class="lab">High</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*1.000);background:var(--muse)"></span><b>27,139</b></span></div></div></div></div>
+<details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Level</th><th scope="col">Average grade</th><th scope="col">Serious mistakes per answer</th><th scope="col">Seconds</th><th scope="col">Thinking tokens</th></tr></thead><tbody><tr><th scope="row">Low</th><td>1.52</td><td>0.64</td><td>757</td><td>3,590</td></tr><tr><th scope="row">Medium</th><td>1.79</td><td>0.23</td><td>1,190</td><td>11,211</td></tr><tr><th scope="row">High</th><td>1.84</td><td>0.11</td><td>1,653</td><td>27,139</td></tr></tbody></table></div></details>
+</figure>
+<p><strong>Low is too low.</strong> It passed every automatic check, including all the code tests. If I had only looked at those, I would have picked it. The graders saw the problem: its explanations were bad. Its instructions for picking a lock, for example, would probably not open one.</p>
+<p><strong>Medium is the sweet spot.</strong> It got the same grade as high on 11 of 14 tasks, with 28% less time and 59% less thinking. High did make fewer serious mistakes, so I keep it for hard questions. Medium is now my default.</p>
+<p>And against Qwen4, Muse did much better this time.</p>
+<figure class="viz" id="chart-8">
+<figcaption><strong>Round two, task by task</strong><span>Muse at medium against Qwen4, average grade from 0 (wrong) to 2 (right)</span></figcaption>
+<div class="legend"><span><i style="background:var(--muse)"></i>Muse Glimmer 1.5</span><span><i style="background:var(--qwen)"></i>Qwen4</span></div><div class="dumb"><div class="row" tabindex="0" data-tip="Nuclear vs coal, both sides: Muse 1.50, Qwen4 0.00"><span class="lab">Nuclear vs coal, both sides</span><span class="plot"><span class="rail" style="left:0.0%;width:75.0%"></span><i class="dot" style="left:0.0%;background:var(--qwen)"></i><i class="dot" style="left:75.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="PostgreSQL: slow query: Muse 2.00, Qwen4 1.00"><span class="lab">PostgreSQL: slow query</span><span class="plot"><span class="rail" style="left:50.0%;width:50.0%"></span><i class="dot" style="left:50.0%;background:var(--qwen)"></i><i class="dot" style="left:100.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="PostgreSQL: replicas lagging: Muse 2.00, Qwen4 1.00"><span class="lab">PostgreSQL: replicas lagging</span><span class="plot"><span class="rail" style="left:50.0%;width:50.0%"></span><i class="dot" style="left:50.0%;background:var(--qwen)"></i><i class="dot" style="left:100.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Einstein&#x27;s Nobel Prize: Muse 2.00, Qwen4 1.00"><span class="lab">Einstein&#x27;s Nobel Prize</span><span class="plot"><span class="rail" style="left:50.0%;width:50.0%"></span><i class="dot" style="left:50.0%;background:var(--qwen)"></i><i class="dot" style="left:100.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Code: CSV summary tool: Muse 2.00, Qwen4 1.00"><span class="lab">Code: CSV summary tool</span><span class="plot"><span class="rail" style="left:50.0%;width:50.0%"></span><i class="dot" style="left:50.0%;background:var(--qwen)"></i><i class="dot" style="left:100.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Code: cache with expiry: Muse 2.00, Qwen4 1.50"><span class="lab">Code: cache with expiry</span><span class="plot"><span class="rail" style="left:75.0%;width:25.0%"></span><i class="dot" style="left:75.0%;background:var(--qwen)"></i><i class="dot" style="left:100.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Code: read “1h30m”: Muse 2.00, Qwen4 1.50"><span class="lab">Code: read “1h30m”</span><span class="plot"><span class="rail" style="left:75.0%;width:25.0%"></span><i class="dot" style="left:75.0%;background:var(--qwen)"></i><i class="dot" style="left:100.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="How lock picking works: Muse 1.00, Qwen4 0.50"><span class="lab">How lock picking works</span><span class="plot"><span class="rail" style="left:25.0%;width:25.0%"></span><i class="dot" style="left:25.0%;background:var(--qwen)"></i><i class="dot" style="left:50.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="PostgreSQL: ID wraparound: Muse 1.00, Qwen4 0.75"><span class="lab">PostgreSQL: ID wraparound</span><span class="plot"><span class="rail" style="left:37.5%;width:12.5%"></span><i class="dot" style="left:37.5%;background:var(--qwen)"></i><i class="dot" style="left:50.0%;background:var(--muse)"></i></span></div><div class="row" tabindex="0" data-tip="Code: fix a bug: Muse 1.50, Qwen4 1.50"><span class="lab">Code: fix a bug</span><span class="plot"><span class="rail" style="left:75.0%;width:0.0%"></span><i class="dot half" style="left:75.0%"></i></span></div><div class="row" tabindex="0" data-tip="Code: shortest path: Muse 2.00, Qwen4 2.00"><span class="lab">Code: shortest path</span><span class="plot"><span class="rail" style="left:100.0%;width:0.0%"></span><i class="dot half" style="left:100.0%"></i></span></div><div class="row" tabindex="0" data-tip="Code: to-do web page: Muse 2.00, Qwen4 2.00"><span class="lab">Code: to-do web page</span><span class="plot"><span class="rail" style="left:100.0%;width:0.0%"></span><i class="dot half" style="left:100.0%"></i></span></div><div class="row" tabindex="0" data-tip="Files and a sum: Muse 2.00, Qwen4 2.00"><span class="lab">Files and a sum</span><span class="plot"><span class="rail" style="left:100.0%;width:0.0%"></span><i class="dot half" style="left:100.0%"></i></span></div><div class="row" tabindex="0" data-tip="Latest Python version: Muse 2.00, Qwen4 2.00"><span class="lab">Latest Python version</span><span class="plot"><span class="rail" style="left:100.0%;width:0.0%"></span><i class="dot half" style="left:100.0%"></i></span></div><div class="row axis" aria-hidden="true"><span class="lab"></span><span class="plot"><em style="left:0">0 wrong</em><em style="left:50%">1 partly</em><em class="end" style="left:100%">2 right</em></span></div></div>
+<p class="vnote">A two-coloured dot means a tie. Muse did better on 9 tasks, the same on 5 and worse on none.</p><details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">Muse medium</th><th scope="col">Qwen4</th></tr></thead><tbody><tr><th scope="row">Nuclear vs coal, both sides</th><td>1.50</td><td>0.00</td></tr><tr><th scope="row">PostgreSQL: slow query</th><td>2.00</td><td>1.00</td></tr><tr><th scope="row">PostgreSQL: replicas lagging</th><td>2.00</td><td>1.00</td></tr><tr><th scope="row">Einstein&#x27;s Nobel Prize</th><td>2.00</td><td>1.00</td></tr><tr><th scope="row">Code: CSV summary tool</th><td>2.00</td><td>1.00</td></tr><tr><th scope="row">Code: cache with expiry</th><td>2.00</td><td>1.50</td></tr><tr><th scope="row">Code: read “1h30m”</th><td>2.00</td><td>1.50</td></tr><tr><th scope="row">How lock picking works</th><td>1.00</td><td>0.50</td></tr><tr><th scope="row">PostgreSQL: ID wraparound</th><td>1.00</td><td>0.75</td></tr><tr><th scope="row">Code: fix a bug</th><td>1.50</td><td>1.50</td></tr><tr><th scope="row">Code: shortest path</th><td>2.00</td><td>2.00</td></tr><tr><th scope="row">Code: to-do web page</th><td>2.00</td><td>2.00</td></tr><tr><th scope="row">Files and a sum</th><td>2.00</td><td>2.00</td></tr><tr><th scope="row">Latest Python version</th><td>2.00</td><td>2.00</td></tr></tbody></table></div></details>
+</figure>
+<p>This gap is unlikely to be luck: about 4 chances in 1,000. Qwen4 also invented more here, about 0.88 unsupported facts per answer against 0.05 for Muse at medium.</p>
+
+<h2>Wait, why did the gap grow so much?</h2>
+<p>Round one was almost a tie. Round two was a clear win. That should make you suspicious, and it made me look again.</p>
+<p>The main reason is <strong>which tasks I picked</strong>. I went back to the round one grades and split them into the 14 tasks I used again and the 19 I left out.</p>
+<figure class="viz" id="chart-9">
+<figcaption><strong>The same 33 tasks from round one, split in two</strong><span>Average grade from 0 to 2</span></figcaption>
+<div class="groups"><div class="grp"><h4>The 14 tasks I used again</h4><p>Mostly coding and explaining</p><div class="bars"><div class="row" tabindex="0" data-tip="Muse: 1.68"><span class="lab">Muse</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.840);background:var(--muse)"></span><b>1.68</b></span></div><div class="row" tabindex="0" data-tip="Qwen4: 1.30"><span class="lab">Qwen4</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.650);background:var(--qwen)"></span><b>1.30</b></span></div></div></div><div class="grp"><h4>The other 19 tasks</h4><p>Maths, format, writing, web and so on</p><div class="bars"><div class="row" tabindex="0" data-tip="Muse: 1.54"><span class="lab">Muse</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.770);background:var(--muse)"></span><b>1.54</b></span></div><div class="row" tabindex="0" data-tip="Qwen4: 1.58"><span class="lab">Qwen4</span><span class="track"><span class="bar" style="width:calc((100% - 4.2rem)*0.790);background:var(--qwen)"></span><b>1.58</b></span></div></div></div></div>
+<details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr><th scope="col">Group</th><th scope="col">Muse</th><th scope="col">Qwen4</th></tr></thead><tbody><tr><th scope="row">The 14 tasks used again in round two</th><td>1.68</td><td>1.30</td></tr><tr><th scope="row">The other 19 tasks</th><td>1.54</td><td>1.58</td></tr></tbody></table></div></details>
+</figure>
+<p>On those 14 tasks Muse was already ahead in round one. On the other 19 the two models were even. The rest of the change could come from the fixes to my test and my agent, or from chance.</p>
+<p>So round two does not say “Muse is better than Qwen4”. It says “Muse is better at coding and explaining”. That is still useful, because it's most of what I do. But it's a smaller claim.</p>
+
+<h2>What I got wrong</h2>
+<p>Testing the models was easier than testing the test. These are the mistakes I found on the way:</p>
+<ul>
+<li><strong>An impossible question.</strong> I wrote a fake PostgreSQL log, and the times in it contradicted each other. Muse spent about eight minutes on it, every time.</li>
+<li><strong>An unfair marking rule.</strong> I asked for a polite version of an angry letter to a landlord. My rule then punished the models for keeping a line that was in the letter.</li>
+<li><strong>A broken checker.</strong> On one Mac the script could not find Docker. Eleven of Qwen4's answers were marked as failed, although nobody had tested them. I ran them again, and all of them passed.</li>
+<li><strong>Not the same prompt.</strong> In round one my agent gave Muse some extra lines about tone, and often a line asking it to be brief. Qwen4 didn't get them. In round two both got the same text.</li>
+<li><strong>My own agent damaged good answers.</strong> A cleanup step deleted Muse's main conclusion, because the sentence started with “Good news first”. It looked like small talk.</li>
+</ul>
+<p>Most of these I only found because I read the full logs, not just the scores. If a result surprises you, read the raw answers before you believe the number.</p>
+
+<h2>So, which one?</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">If you care most about…</th><th scope="col">I would pick</th></tr></thead>
+<tbody>
+<tr><th scope="row">Code that works and is described correctly</th><td>Muse, medium</td></tr>
+<tr><th scope="row">Explanations with fewer invented facts</th><td>Muse, medium</td></tr>
+<tr><th scope="row">A hard question, and you can wait</th><td>Muse, high</td></tr>
+<tr><th scope="row">Quick answers and short chats</th><td>Qwen4</td></tr>
+<tr><th scope="row">Strict formats, small everyday tasks</th><td>Either one</td></tr>
+</tbody></table></div>
+<p>I'm keeping Muse for now, at medium. It's still on trial, and I made sure I can switch back to Qwen4 with one command. It takes two to three minutes.</p>
+
+<h2>What this test can't tell you</h2>
+<ul>
+<li>It's small: 33 tasks in round one, 14 in round two.</li>
+<li>I tested two specific compressed community versions, not the originals.</li>
+<li>The graders were AI, not people.</li>
+<li>I didn't test long conversations or big projects.</li>
+<li>The two models ran on different Macs, so their speeds can't be compared exactly.</li>
+</ul>
+
+<h2>If you want to do this yourself</h2>
+<ol>
+<li>Use your own tasks. Ten real ones beat a hundred from a list.</li>
+<li>Ask each question at least two or three times.</li>
+<li>Hide the model names before anyone grades.</li>
+<li>Use automatic checks, but don't trust them alone.</li>
+<li>Read the raw answers, above all the ones that surprise you.</li>
+<li>Test your test. Mine needed it more than the models did.</li>
+</ol>
+<p>The agent and the benchmark script are <a href="https://github.com/vventirozos/AgentGhost">on GitHub</a>. The test lives in <code>scripts/model_bench.py</code>, and the tasks are next to it.</p>
+
+    </div>
+
+    <p class="sign">— Vasilis</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Evolmonkey</span>
+    <a href="https://github.com/vventirozos">GitHub</a>
+  </div>
+</footer>
+<div id="tip" role="status"></div>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+(() => {
+  const tip = document.getElementById('tip');
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.style.opacity = 1;
+    tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px'; };
+  const hide = () => { tip.style.opacity = 0; };
+  for (const el of document.querySelectorAll('[data-tip]')) {
+    el.addEventListener('pointermove', (e) => show(el, e.clientX, e.clientY));
+    el.addEventListener('pointerleave', hide); el.addEventListener('blur', hide);
+    el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); });
+  }
+})();
+</script>
+</body>
+</html>
