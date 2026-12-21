@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Evolmonkey Rambles</title>
+    <link>https://www.evolmonkey.com/blog/</link>
+    <description>Notes on PostgreSQL and the things around it.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <atom:link href="https://www.evolmonkey.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://www.evolmonkey.com/assets/icon-180.png</url>
+      <title>Evolmonkey Rambles</title>
+      <link>https://www.evolmonkey.com/blog/</link>
+    </image>
+
+    <!-- Newest first. Add one <item> per post, and bump lastBuildDate. -->
+    <item>
+      <title>Leaving llama.cpp: twice the speed, a merged model and a million tokens</title>
+      <link>https://www.evolmonkey.com/blog/splash-merged-1m-context/</link>
+      <guid isPermaLink="true">https://www.evolmonkey.com/blog/splash-merged-1m-context/</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+      <description>I moved my home AI agent from llama.cpp to Splash, an engine made only for Apple silicon. It got about twice as fast, a LoRA switched off the Neural Engine, so I merged it into the model, and now it holds a million tokens.</description>
+    </item>
+    <item>
+      <title>Muse Glimmer 1.5 vs Qwen4: testing two AI models at home</title>
+      <link>https://www.evolmonkey.com/blog/muse-glimmer-vs-qwen4/</link>
+      <guid isPermaLink="true">https://www.evolmonkey.com/blog/muse-glimmer-vs-qwen4/</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
+      <description>I tested two local AI models on 33 real tasks, with blind grading. What each one does better, how much thinking is worth paying for, and the mistakes I made in my own test.</description>
+    </item>
+  </channel>
+</rss>
